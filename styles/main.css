@@ -1,0 +1,287 @@
+:root {
+    --accent-color: #800000;
+    /* Exercise 7-1, Step 11: Menu Colors */
+    --light-menu-color: white;
+    --mid-menu-color: antiquewhite;
+    --dark-menu-color: black;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 100%;
+    width: 80%;
+    margin: 0 auto;
+    border: 2px solid var(--accent-color);
+    line-height: 1.5;
+}
+
+a:focus, a:hover {
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+h1, h2, h3, p, ul {
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+}
+
+ul {
+    margin-left: 2em;
+}
+
+h1 {
+    font-size: 150%;
+    color: var(--accent-color);
+}
+
+h2 {
+    font-size: 130%;
+    color: var(--accent-color);
+}
+
+h3 {
+    font-size: 105%;
+    color: var(--accent-color);
+}
+
+h3#celebrating,
+h1#speakers,
+h3#october,
+h3#november,
+h3#january,
+h3#february { 
+    color: black;
+}
+
+header {
+    background: linear-gradient(30deg, #f6bb73 0%, white 30%, white 65%, #f6bb73 100%);
+    border-bottom: 2px solid var(--accent-color);
+    overflow: auto;
+    padding-bottom: 0.5em;
+}
+
+header img {
+    float: left;
+    margin: 0.75em 1em;
+}
+
+header h2 {
+    font-size: 170%;
+    text-indent: 0;
+    padding-bottom: 0;
+}
+
+header h3 {
+    font-size: 130%;
+    font-style: italic;
+    text-indent: 0;
+    padding-bottom: 1em;
+}
+
+/* --- Navigation Menu Styles --- */
+.navbar {
+    background-color: var(--accent-color);
+}
+
+.menu {
+    display: flex; 
+    flex-wrap: wrap; 
+    list-style-type: none; 
+    margin: 0; 
+    padding: 0; 
+}
+
+.menu > li {
+    flex-basis: 20%; 
+    text-align: center; 
+    position: relative; 
+}
+
+.navbar a {
+    display: block; 
+    padding: 1em; 
+    text-decoration: none; 
+    color: var(--light-menu-color); 
+    margin: 0 1px 2px; 
+}
+
+.navbar a:hover, 
+.navbar a:focus, 
+.navbar .current {
+    background-color: var(--mid-menu-color);
+    color: var(--dark-menu-color);
+}
+
+.menu a small {
+    padding-left: .5em;
+}
+
+.submenu {
+    position: absolute; 
+    left: 0;            
+    right: 0;           
+    background-color: var(--accent-color); 
+    color: var(--light-menu-color);        
+    display: none;      
+    list-style-type: none; 
+    margin: 0; 
+    padding: 0; 
+    z-index: 100; 
+}
+
+.menu > li:hover > .submenu {
+    display: block;
+}
+
+.submenu > li a {
+    margin: 0 2px 2px;
+    padding: 0.5em 1em; 
+}
+
+.menu > li:first-child a { 
+    margin-left: 0; 
+}
+.menu > li:last-child a { 
+    margin-right: 0; 
+}
+
+/* --- Main Content Layout (Chapter 6 Flexbox) --- */
+main {
+    clear: left;
+    display: flex; 
+    flex-flow: row wrap; 
+    padding: 1em; 
+    justify-content: space-between;
+}
+
+main aside {
+    /* Left column (Guest Speakers, Ticket Packages) */
+    flex: 0 0 30%; 
+    padding-right: 1em;
+}
+
+main section {
+    /* Right column (Mission, Featured Speaker) */
+    flex: 1 1 65%; 
+    padding-left: 1em;
+    border-left: 2px solid var(--accent-color);
+}
+
+/* Styling for the list of speakers in the aside */
+main aside img {
+    width: 30px; 
+    height: 30px;
+    float: left;
+    margin-right: 0.5em;
+    border: none;
+    border-radius: 4px;
+    transform: translate(30px, -30px);
+}
+
+main aside h3 {
+    margin-left: 70px; 
+    padding-bottom: 0;
+    padding-top: 0;
+    line-height: 1.2;
+}
+
+main aside h1#speakers {
+    margin-bottom: 1em;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* Styling for the Featured Speaker section */
+main section h1 {
+    border-top: none;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.speaker-intro img {
+    float: left;
+    margin: 0 1em 0.5em 0;
+    width: 120px;
+    height: 120px;
+}
+
+.speaker-intro h2 {
+    padding-top: 0;
+}
+
+.speaker-intro h3 {
+    padding-top: 0;
+    padding-bottom: 0.5em;
+}
+
+.speaker-intro p {
+    clear: both; 
+    padding-top: 1em;
+}
+
+.speaker-intro .read-more a {
+    text-decoration: none;
+    display: inline-block;
+    padding: 0.5em 1em;
+    margin-right: 1em;
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 5px;
+    font-style: normal;
+}
+
+/* Footer Styles */
+footer {
+    background-color: var(--accent-color);
+}
+
+footer p {
+    text-align: center;
+    color: white;
+    padding-top: 1em;
+    padding-bottom: 1em;
+}
+
+.large {
+    font-size: 125%;
+}
+
+/* Adjustments for the blockquote */
+blockquote {
+    font-style: italic;
+    padding-left: 1em;
+    border-left: 3px solid #ccc;
+    margin-left: 1em;
+}
+
+/* Responsive adjustment for small screens (stacks columns vertically) */
+@media screen and (max-width: 768px) {
+    body {
+        width: 95%;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    main aside, main section {
+        flex: 1 1 100%;
+        padding-left: 0;
+        padding-right: 0;
+        border-left: none;
+    }
+    
+    main section {
+        border-top: 2px solid var(--accent-color);
+        margin-top: 1em;
+        padding-top: 1em;
+    }
+
+    .menu > li {
+        flex-basis: 50%;
+    }
+}
